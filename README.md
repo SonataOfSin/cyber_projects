@@ -1,5 +1,7 @@
 # Defensive Security Starter Kit
 
+[![Tests](https://github.com/SonataOfSin/cyber_projects/actions/workflows/tests.yml/badge.svg)](https://github.com/SonataOfSin/cyber_projects/actions/workflows/tests.yml)
+
 Seven small, local-first cybersecurity tools for learning and defensive use. They use Python's standard library and are designed to explain findings instead of claiming to prove that a system is safe.
 
 ## Tools
@@ -24,3 +26,9 @@ All tools are intentionally small and use only Python 3's standard library. Run 
 ## Project layout
 
 Each tool lives in its own folder with its own README and can be copied or extended independently. The scripts do not upload scanned file contents, passwords, or logs.
+
+## Run the checks
+
+```sh
+python -m unittest discover -s tests -v
+```
