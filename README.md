@@ -18,6 +18,21 @@ Seven small, local-first cybersecurity tools for learning and defensive use. The
 
 All tools are intentionally small and use only Python 3's standard library. Run them only on files, logs, and systems you own or are authorized to assess. Findings are educational signals, not a full security assessment.
 
+## AI security and red-team labs
+
+These separate beginner projects use mock or synthetic data and run locally:
+
+| Project | Demonstrates |
+|---|---|
+| [AI Prompt Injection Playground](https://github.com/SonataOfSin/ai-prompt-injection-playground) | A toy RAG app comparing naive and trust-boundary-aware handling of injected text |
+| [AI Red Team Mini Harness](https://github.com/SonataOfSin/ai-red-team-mini-harness) | JSON test cases, a mock model adapter, and a small results report |
+| [Agent Permission Sandbox](https://github.com/SonataOfSin/agent-permission-sandbox) | Application-side allowlists and approval checks for simulated agent tools |
+| [RAG Poisoning Lab](https://github.com/SonataOfSin/rag-poisoning-lab) | Retrieval provenance and trust labels for fictional documents |
+| [LLM Output Safety Checker](https://github.com/SonataOfSin/llm-output-safety-checker) | Static checks and safe HTML escaping for sample model output |
+| [Synthetic Data Leak Detector](https://github.com/SonataOfSin/synthetic-data-leak-detector) | Detection of planted synthetic canary values in local text |
+
+These are educational demonstrations, not production security controls or evaluations of a real model.
+
 ## Requirements
 
 - Python 3.10 or newer
