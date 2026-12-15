@@ -13,6 +13,10 @@ CHECKS = {
     "x-frame-options": "Legacy framing protection; CSP frame-ancestors is the modern control.",
 }
 
+def missing_headers(headers):
+    normalized = {key.lower(): value for key, value in headers.items()}
+    return [key for key in CHECKS if not normalized.get(key)]
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("url", help="public HTTPS page you own or have permission to inspect")
@@ -23,13 +27,15 @@ def main():
     request = urllib.request.Request(args.url, headers={"User-Agent": "HeaderCheck/1.0 (educational)"}, method="GET")
     try:
         with urllib.request.urlopen(request, timeout=args.timeout) as response:
-            headers = {k.lower(): v for k, v in response.headers.items()}
+            headers = dict(response.headers.items())
             print(f"HTTP {response.status} — {response.geturl()}")
     except (urllib.error.URLError, TimeoutError, ValueError) as exc:
         ap.error(f"request failed: {exc}")
+    missing = set(missing_headers(headers))
+    normalized = {key.lower(): value for key, value in headers.items()}
     for key, explanation in CHECKS.items():
-        value = headers.get(key)
-        print(f"{'PRESENT' if value else 'MISSING'} {key}" + (f": {value}" if value else f" — {explanation}"))
+        value = normalized.get(key)
+        print(f"{'MISSING' if key in missing else 'PRESENT'} {key}" + (f" — {explanation}" if key in missing else f": {value}"))
     print("A header check is a narrow review, not a complete web security assessment.")
 
 if __name__ == "__main__":
