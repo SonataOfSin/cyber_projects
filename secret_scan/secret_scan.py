@@ -12,6 +12,18 @@ RULES = {
 }
 SKIP = {".git", ".venv", "venv", "node_modules", "__pycache__"}
 
+def scan_text(text):
+    findings = []
+    for number, line in enumerate(text.splitlines(), 1):
+        for label, pattern in RULES.items():
+            if pattern.search(line):
+                if label == "private key block":
+                    redacted = "[REDACTED PRIVATE KEY MATERIAL]"
+                else:
+                    redacted = pattern.sub("[REDACTED]", line[:240])
+                findings.append((number, label, redacted))
+    return findings
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("path", type=Path, help="file or directory to scan locally")
@@ -26,12 +38,9 @@ def main():
             content = file.read_text(encoding="utf-8")
         except (OSError, UnicodeError):
             continue
-        for number, line in enumerate(content.splitlines(), 1):
-            for label, pattern in RULES.items():
-                if pattern.search(line):
-                    findings += 1
-                    redacted = pattern.sub("[REDACTED]", line[:240])
-                    print(f"{file}:{number}: possible {label}: {redacted}")
+        for number, label, redacted in scan_text(content):
+            findings += 1
+            print(f"{file}:{number}: possible {label}: {redacted}")
     print(f"Possible matches: {findings}. Review locally; matches can be false positives.")
     if findings:
         print("If a real credential was exposed, revoke/rotate it; deleting the line alone may not remove history.")
